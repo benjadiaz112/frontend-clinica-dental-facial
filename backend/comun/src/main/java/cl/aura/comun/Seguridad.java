@@ -55,6 +55,7 @@ public class Seguridad {
                 .requestMatchers(HttpMethod.POST, "/api/auth/entrar", "/api/auth/renovar", "/api/auth/salir").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/tratamientos", "/api/tratamientos/*", "/api/profesionales", "/api/agenda").permitAll()
                 .requestMatchers("/api/tratamientos", "/api/tratamientos/*").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/profesionales", "/api/profesionales/*/tratamientos").hasRole("ADMIN")
                 .requestMatchers("/api/reservas", "/api/reservas/*", "/interno/agenda/**").hasRole("PACIENTE")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(conversion)))

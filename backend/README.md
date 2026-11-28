@@ -62,3 +62,21 @@ AURA_PRUEBA_INTEGRACION=true mvn -pl gateway test
 La prueba Java llama a Next.js y pasa por el Gateway. Comprueba renovación y cierre de sesión, permisos, validación, CRUD y dos solicitudes simultáneas para un mismo bloque. Usa los datos iniciales y cancela las reservas que crea. Ejecútala sobre una base de demostración.
 
 Consulta el [documento de integración](ARQUITECTURA.md) para revisar el flujo de datos y los permisos. El [ERS del Parcial 3](../frontend/ERS.docx) reúne los requisitos del sistema.
+
+## Agregar profesionales desde Swagger
+
+En **Usuarios**, inicia sesión como administrador con `POST /api/auth/entrar`. En **Profesionales**, pega el token en **Authorize**.
+
+1. Ejecuta `POST /api/profesionales` con un ID libre y los datos del profesional. Responde `201`.
+
+   ```json
+   {"id": 4, "nombre": "Dra. Camila Rojas", "especialidad": "Odontología general"}
+   ```
+
+2. Ejecuta `POST /api/profesionales/{id}/tratamientos` con `id=4` y el ID del tratamiento. Responde `204`. Puedes repetir el paso con otros tratamientos.
+
+   ```json
+   {"tratamientoId": 1}
+   ```
+
+3. Ejecuta `GET /api/profesionales?tratamientoId=1` para comprobar que aparece en la lista. El profesional también aparecerá al seleccionar el tratamiento en la web. Para tomar citas necesita bloques futuros en Agenda.
