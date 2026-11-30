@@ -1,0 +1,69 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<agenda>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.agenda.Aplicacion",
+      "projectName": "agenda",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env",
+      "preLaunchTask": "Clínica Aura: preparar MySQL"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<gateway>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.gateway.Aplicacion",
+      "projectName": "gateway",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<profesionales>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.profesionales.Aplicacion",
+      "projectName": "profesionales",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env",
+      "preLaunchTask": "Clínica Aura: preparar MySQL"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<reservas>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.reservas.Aplicacion",
+      "projectName": "reservas",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env",
+      "preLaunchTask": "Clínica Aura: preparar MySQL"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<tratamientos>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.tratamientos.Aplicacion",
+      "projectName": "tratamientos",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env",
+      "preLaunchTask": "Clínica Aura: preparar MySQL"
+    },
+    {
+      "type": "java",
+      "name": "Spring Boot-Aplicacion<usuarios>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "cl.aura.usuarios.Aplicacion",
+      "projectName": "usuarios",
+      "args": "",
+      "envFile": "${userHome}/.clinica-aura-local.env",
+      "preLaunchTask": "Clínica Aura: preparar MySQL"
+    }
+  ]
+}

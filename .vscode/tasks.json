@@ -7,13 +7,35 @@
       "command": "bash",
       "args": [
         "-c",
-        "source ~/.clinica-aura-local.env && docker compose up -d --wait mysql && bash iniciar-local.sh"
+        "source ~/.clinica-aura-local.env && bash mysql/arrancar-local.sh && bash iniciar-local.sh"
       ],
       "options": {
         "cwd": "${workspaceFolder}/backend"
       },
       "problemMatcher": [],
-      "presentation": { "reveal": "always", "panel": "dedicated" }
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Clínica Aura: preparar MySQL",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "mysql/arrancar-local.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      },
+      "runOptions": {
+        "instanceLimit": 5
+      }
     }
   ]
 }
