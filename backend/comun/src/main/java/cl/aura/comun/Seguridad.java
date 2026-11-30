@@ -53,7 +53,7 @@ public class Seguridad {
             .authorizeHttpRequests(r -> r
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/entrar", "/api/auth/renovar", "/api/auth/salir").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/tratamientos", "/api/tratamientos/*", "/api/profesionales", "/api/agenda").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/tratamientos", "/api/tratamientos/*", "/api/profesionales", "/api/profesionales/*", "/api/agenda").permitAll()
                 .requestMatchers("/api/tratamientos", "/api/tratamientos/*").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/profesionales", "/api/profesionales/*/tratamientos").hasRole("ADMIN")
                 .requestMatchers("/api/reservas", "/api/reservas/*", "/interno/agenda/**").hasRole("PACIENTE")

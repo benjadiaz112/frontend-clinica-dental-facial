@@ -16,8 +16,9 @@ El administrador mantiene el catálogo. El paciente consulta tratamientos, selec
 
 - `POST /api/auth/entrar`, `/renovar`, `/salir`: sesión.
 - `GET /api/tratamientos`, `GET /api/tratamientos/{id}`: catálogo público. POST, PUT y DELETE sobre el catálogo requieren ADMIN.
-- `GET /api/profesionales?tratamientoId=...`: lista de especialistas filtrada por tratamiento.
-- `GET /api/agenda?profesionalId=...`: horarios futuros disponibles.
+- `GET /api/profesionales?tratamientoId=...`: lista de especialistas filtrada por tratamiento. `GET /api/profesionales/{id}` consulta un profesional.
+- `POST /api/profesionales` y `POST /api/profesionales/{id}/tratamientos`: creación y asociación de profesionales, requieren ADMIN.
+- `GET /api/agenda?profesionalId=...`: valida que exista el profesional y prepara horarios de demostración para los próximos siete días sin reemplazar los bloques existentes.
 - `GET /api/reservas`, `POST /api/reservas` y `DELETE /api/reservas/{id}`: acciones del paciente autenticado.
 
 El Gateway publica estas rutas. Las rutas internas de Agenda se consumen desde Reservas.

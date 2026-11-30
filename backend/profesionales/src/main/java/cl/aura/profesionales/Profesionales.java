@@ -46,6 +46,14 @@ public class Profesionales {
             """, (fila, n) -> new Profesional(fila.getLong("id"), fila.getString("nombre"), fila.getString("especialidad")), tratamientoId);
     }
 
+    @GetMapping("/{id}")
+    public Profesional buscar(@PathVariable long id) {
+        return db.query("SELECT * FROM profesional WHERE id = ?",
+            (fila, n) -> new Profesional(fila.getLong("id"), fila.getString("nombre"), fila.getString("especialidad")), id)
+            .stream().findFirst()
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Profesional no encontrado"));
+    }
+
     @PostMapping
     @SecurityRequirement(name = "jwt")
     @ResponseStatus(HttpStatus.CREATED)

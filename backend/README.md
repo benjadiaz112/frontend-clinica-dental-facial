@@ -79,4 +79,4 @@ En **Usuarios**, inicia sesión como administrador con `POST /api/auth/entrar`. 
    {"tratamientoId": 1}
    ```
 
-3. Ejecuta `GET /api/profesionales?tratamientoId=1` para comprobar que aparece en la lista. El profesional también aparecerá al seleccionar el tratamiento en la web. Para tomar citas necesita bloques futuros en Agenda.
+3. Ejecuta `GET /api/profesionales?tratamientoId=1` para comprobar que aparece en la lista. El profesional también aparecerá al seleccionar el tratamiento en la web. Al seleccionarlo, Agenda prepara horarios de 10:00, 12:00 y 15:00 para los próximos siete días y conserva los bloques ocupados.
