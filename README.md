@@ -9,6 +9,68 @@ Proyecto académico de Benjamin Diaz y Bikenson Fenelus para la Evaluación Parc
 - [Manual de usuario](frontend/docs/MANUAL-PARCIAL-3.md) con el recorrido y capturas.
 - [Pruebas del backend](backend/PRUEBAS.md) con los comandos de JUnit y Mockito.
 
+## Funcionalidades
+
+- Consultar el catálogo de tratamientos y las páginas informativas.
+- Iniciar sesión como paciente o administrador con una cuenta de demostración.
+- Reservar una evaluación, consultar las reservas propias y cancelarlas.
+- Crear, editar y eliminar tratamientos desde la web como administrador.
+- Crear profesionales y asociarlos a tratamientos mediante Swagger como administrador.
+
+## Tecnologías utilizadas
+
+| Tecnología | Uso en el proyecto |
+| --- | --- |
+| React y JSX | Construyen los componentes y las pantallas de la web. |
+| Next.js | Organiza las rutas de la web y reenvía las peticiones de la API al Gateway. |
+| JavaScript y CSS | Gestionan datos, peticiones y estilos de la interfaz. |
+| Node.js y npm | Ejecutan Next.js e instalan las dependencias del frontend. |
+| Java 21 y Spring Boot | Implementan las aplicaciones del backend y sus endpoints REST. |
+| Spring Cloud Gateway | Recibe las peticiones y las dirige al microservicio correspondiente. |
+| Spring Security, JWT y BCrypt | Verifican permisos, autentican peticiones y guardan contraseñas como hashes. |
+| Spring JDBC y MySQL | Consultan y guardan los datos de cada microservicio. |
+| Docker Compose | Inicia MySQL y conserva los datos en un volumen. |
+| Swagger y OpenAPI | Documentan las operaciones REST y permiten probarlas. |
+| Maven, JUnit y Mockito | Compilan el backend y ejecutan pruebas Java. |
+| QUnit | Ejecuta las pruebas de validación que se conservan en el frontend. |
+
+## Arquitectura y conexión
+
+El navegador abre el frontend en el puerto 3000. La web realiza peticiones con fetch a rutas /api. La configuración rewrites de [next.config.mjs](frontend/next.config.mjs) las reenvía al Gateway en el puerto 8080. El Gateway reconoce la ruta, la envía al microservicio correspondiente y devuelve la respuesta en JSON.
+
+Navegador → Next.js → Gateway → Microservicio → MySQL
+
+Cada microservicio guarda sus datos en una base propia dentro de la instancia local de MySQL.
+
+| Aplicación | Puerto | Función |
+| --- | ---: | --- |
+| MySQL | 3306 | Guarda las cinco bases de datos. |
+| Gateway | 8080 | Recibe y dirige las peticiones a los servicios. |
+| Usuarios | 8081 | Gestiona las cuentas, los roles y la sesión. |
+| Tratamientos | 8082 | Gestiona el catálogo y su CRUD. |
+| Profesionales | 8083 | Consulta, crea y asocia profesionales a tratamientos. |
+| Agenda | 8084 | Genera horarios de demostración y controla su disponibilidad. |
+| Reservas | 8085 | Guarda, consulta y cancela las reservas de pacientes. |
+| Next.js | 3000 | Muestra la web y se comunica con la API. |
+
+El módulo backend/comun contiene configuración compartida, incluida la seguridad. Se incorpora a los microservicios al compilar.
+
+## Datos, sesión y roles
+
+Docker Compose inicia MySQL. Al crear el volumen por primera vez, [iniciar.sh](backend/mysql/iniciar.sh) crea las cinco bases y sus usuarios. Cada servicio configura su conexión en src/main/resources/application.properties y crea sus tablas con schema.sql.
+
+Al iniciar sesión, Usuarios comprueba la contraseña con BCrypt y entrega un JWT firmado con el correo y el rol. El frontend lo usa en las solicitudes protegidas. La sesión se puede renovar al recargar mediante una cookie HttpOnly. La cuenta ADMIN gestiona tratamientos y profesionales, y PACIENTE puede crear y cancelar sus propias reservas.
+
+Al reservar, Reservas valida el tratamiento y el profesional. Agenda ocupa el horario mediante una actualización condicional para que una sola solicitud lo consiga. Al consultar un profesional existente, Agenda prepara los horarios de demostración de los próximos siete días y mantiene los bloques ya ocupados.
+
+## Pruebas
+
+Desde backend, ejecuta las pruebas unitarias Java con `mvn test`.
+
+Con el frontend, el Gateway, los servicios y MySQL activos, y las variables de prueba cargadas, ejecuta la prueba de integración desde backend con `AURA_PRUEBA_INTEGRACION=true mvn -pl gateway test`.
+
+Desde frontend, `npm test` ejecuta las pruebas QUnit. Para verlas en el navegador, usa `npm run test:web` y abre [las pruebas](http://127.0.0.1:4000/tests/index.html).
+
 ## Arranque local
 
 Necesitas **JDK 21**, **Maven**, **Docker con Compose** y **Node.js 24 con npm**. Abre la carpeta que contiene `backend/` y `frontend/`.
