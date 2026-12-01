@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Mensaje from "@/components/compartidos/Mensaje";
 import { usarSesion } from "@/components/compartidos/Sesion";
-import { consultarTratamientos } from "@/data/tratamientos";
+import { consultarTratamientos, formatearPrecio } from "@/data/tratamientos";
 
 const vacio = { nombre: "", descripcion: "", imagen: "/imagenes/consulta-dental.jpg",
                 textoAlternativo: "", precioDesde: "", textoPrecio: "" };
@@ -48,18 +48,17 @@ export default function Administrar() {
     evento.preventDefault();
     const { id, ...datos } = edicion;
     datos.precioDesde = datos.precioDesde === "" ? null : Number(datos.precioDesde);
+    datos.textoPrecio = formatearPrecio(datos.precioDesde, datos.textoPrecio);
     cambiar(id ? "PUT" : "POST", id, datos);
   }
 
   function cambiarPrecio(valor) {
-    let textoPrecio = edicion.textoPrecio;
-    if (valor !== "") {
-      const precio = "$" + Number(valor).toLocaleString("es-CL");
-      textoPrecio = /\$\s*[\d.]+/.test(textoPrecio)
-        ? textoPrecio.replace(/\$\s*[\d.]+/, precio)
-        : "Desde " + precio;
-    }
-    setEdicion({ ...edicion, precioDesde: valor, textoPrecio });
+    const precio = valor === "" ? null : Number(valor);
+    setEdicion((actual) => ({
+      ...actual,
+      precioDesde: valor,
+      textoPrecio: formatearPrecio(precio, actual.textoPrecio),
+    }));
   }
 
   return (
