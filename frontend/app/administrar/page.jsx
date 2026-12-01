@@ -51,6 +51,17 @@ export default function Administrar() {
     cambiar(id ? "PUT" : "POST", id, datos);
   }
 
+  function cambiarPrecio(valor) {
+    let textoPrecio = edicion.textoPrecio;
+    if (valor !== "") {
+      const precio = "$" + Number(valor).toLocaleString("es-CL");
+      textoPrecio = /\$\s*[\d.]+/.test(textoPrecio)
+        ? textoPrecio.replace(/\$\s*[\d.]+/, precio)
+        : "Desde " + precio;
+    }
+    setEdicion({ ...edicion, precioDesde: valor, textoPrecio });
+  }
+
   return (
     <section className="contenedor panel portada">
       <h1>Administrar tratamientos</h1>
@@ -65,7 +76,7 @@ export default function Administrar() {
                 value={edicion[campo]} onChange={(e) => setEdicion({ ...edicion, [campo]: e.target.value })} /></label></p>
             ))}
             <p><label>Precio en pesos <input type="number" min="0" max="2147483647"
-              value={edicion.precioDesde} onChange={(e) => setEdicion({ ...edicion, precioDesde: e.target.value })} /></label></p>
+              value={edicion.precioDesde} onChange={(e) => cambiarPrecio(e.target.value)} /></label></p>
             <div className="acciones">
               <button className="btn" disabled={ocupado}>{edicion.id ? "Guardar cambios" : "Crear tratamiento"}</button>
               {edicion.id && <button className="btn btn-secundario" type="button" disabled={ocupado} onClick={() => setEdicion(vacio)}>Cancelar edición</button>}
