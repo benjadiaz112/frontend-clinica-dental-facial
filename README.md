@@ -1,6 +1,6 @@
 # Clínica Aura
 
-Proyecto académico de Benjamin Diaz y Bikenson Fenelus para la Evaluación Parcial 3.
+Proyecto académico de Benjamin Diaz y Bikenson Fenelus para la Evaluación Parcial 3 y examen transversal
 
 - [Backend](backend/README.md): Java 21, Spring Boot, cinco microservicios, Gateway, Swagger y MySQL con Docker.
 - [Frontend](frontend/README.md): Next.js, React, catálogo, sesión por rol y reservas.
