@@ -39,7 +39,11 @@ public class Profesionales {
     }
 
     @GetMapping
-    public List<Profesional> listar(@RequestParam long tratamientoId) {
+    public List<Profesional> listar(@RequestParam(required = false) Long tratamientoId) {
+        if (tratamientoId == null) {
+            return db.query("SELECT * FROM profesional ORDER BY nombre",
+                (fila, n) -> new Profesional(fila.getLong("id"), fila.getString("nombre"), fila.getString("especialidad")));
+        }
         return db.query("""
             SELECT p.* FROM profesional p JOIN profesional_tratamiento pt ON pt.profesional_id=p.id
             WHERE pt.tratamiento_id=? ORDER BY p.nombre

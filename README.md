@@ -9,6 +9,20 @@ Proyecto académico de Benjamin Diaz y Bikenson Fenelus para la Evaluación Parc
 - [Manual de usuario](frontend/docs/MANUAL-PARCIAL-3.md) con el recorrido y capturas.
 - [Pruebas del backend](backend/PRUEBAS.md) con los comandos de JUnit y Mockito.
 
+## Entregables del proyecto
+
+- [Repositorio y carpeta del frontend](frontend/)
+- [Repositorio y carpeta del backend](backend/)
+- [Descargar proyecto frontend comprimido](entregables/clinica-aura-frontend.zip)
+- [Descargar proyecto backend comprimido](entregables/clinica-aura-backend.zip)
+- [Documento ERS](frontend/ERS.docx)
+- [Manual de usuario con capturas](frontend/docs/Manual-de-usuario-Clinica-Aura.pdf)
+- [Informe de cobertura del testing](backend/INFORME-COBERTURA.md)
+- [Documentación de las APIs](backend/API.md)
+- [Documento de APIs e integración](backend/ARQUITECTURA.md)
+
+Swagger está disponible en [localhost:8080](http://127.0.0.1:8080/swagger-ui.html) cuando el Gateway y los servicios están en ejecución. Los dos enlaces de repositorio apuntan a carpetas del mismo repositorio público.
+
 ## Funcionalidades
 
 - Consultar el catálogo de tratamientos y las páginas informativas.
